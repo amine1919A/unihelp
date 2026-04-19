@@ -1,43 +1,91 @@
-.posts-container {
+.posts-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
     padding: 40px;
-    max-width: 800px;
-    margin: auto;
+    color: white;
   }
   
-  .post-form {
+  .posts-wrapper {
+    width: 900px;
     display: flex;
     flex-direction: column;
-    margin-bottom: 30px;
+    gap: 20px;
   }
   
-  .post-form input,
-  .post-form textarea {
-    margin-bottom: 10px;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+  .posts-header {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
   }
   
-  .post-form button {
-    padding: 10px;
-    background: #2575fc;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  
-  .post-card {
-    background: #f4f4f4;
-    padding: 15px;
+  /* CREATE BOX */
+  .posts-create-box {
+    background: #1e293b;
+    padding: 20px;
     border-radius: 10px;
-    margin-bottom: 15px;
   }
   
-  .actions button {
-    margin-right: 10px;
-    padding: 6px 10px;
+  .posts-create-box input,
+  .posts-create-box textarea {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+  }
+  
+  .posts-create-box button {
+    margin-top: 10px;
+    padding: 10px;
+    width: 100%;
+    background: #38bdf8;
     border: none;
     border-radius: 6px;
     cursor: pointer;
+  }
+  
+  /* LIST */
+  .posts-list-box {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  
+  .post-card {
+    background: #334155;
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+  }
+  
+  .post-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  .post-actions button {
+    flex: 1;
+    padding: 6px;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .post-actions button:first-child {
+    background: #facc15;
+  }
+  
+  .post-actions button:last-child {
+    background: #ef4444;
+    color: white;
+  }
+  
+  /* ERROR */
+  .posts-error {
+    background: #ef4444;
+    padding: 10px;
+    border-radius: 6px;
   }

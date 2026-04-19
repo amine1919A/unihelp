@@ -1,49 +1,63 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
-import "../styles/Login.css"
+import "../styles/Login.css";
 
-function Login(){
-    const [username ,setUsername] =useState("");
-    const [password, setPasdword] =useState("");
-    const handleLogin =async(e) => {
-        e.preventDefault(); 
-        try{
-            const response =await api.post("token/",{
-                username,
-                password,
-            });
-            const access = response.data.access;
-            localStorage.setItem("token",access);
-            alert("Login success!");
-            window.lpcation.href = "/posts";    
+function Login() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
 
+  const navigate = useNavigate();
 
+  // 🔐 LOGIN FUNCTION
+  const handleLogin = async (e) => {
+    e.preventDefault();
 
+    try {
+      const response = await api.post("token/", {
+        username,
+        password,
+      });
 
-        } catch(error){
-            console.error(error);
-            alert("login failed");
-        }
-        
-    };
+      const access = response.data.access;
 
-    return(
-        <div className="login-container">
-            <form className="login-cart" onSubmit={handleLogin}>
-                <h2>Login</h2>
-                <input type="text" placeholder="Username" onChange={(e) => setUsername(e.target.value)}
+      // save token
+      localStorage.setItem("token", access);
 
-                />
+      alert("Login success!");
 
-                <input type="password" placeholder="Password" onChange={(e) => setPasdword(e.target.value)}/>
-                <input type="submit">Login</input>
+      // redirect (React way)
+      navigate("/posts");
 
+    } catch (error) {
+      console.error(error);
+      alert("Login failed");
+    }
+  };
 
-            </form>
+  return (
+    <div className="login-container">
+      <form className="login-card" onSubmit={handleLogin}>
+        <h2>Login</h2>
 
+        <input
+          type="text"
+          placeholder="Username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
 
-        </div>
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
 
-    );
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  );
 }
+
 export default Login;
